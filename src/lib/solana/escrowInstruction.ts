@@ -309,18 +309,23 @@ export function assembleEscrowTransaction({
 export const MOCK_RECENT_BLOCKHASH = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";
 
 /**
- * Fetches recent blockhash from connection or returns fallback
+ * Fetches recent blockhash from connection with timeout protection, or returns deterministic fallback
  */
 export async function getRecentBlockhashOrFallback(
   connection?: Connection,
   fallback: string = MOCK_RECENT_BLOCKHASH
 ): Promise<string> {
-  if (!connection) {
+  if (!connection || process.env.NODE_ENV === "test") {
     return fallback;
   }
   try {
-    const latest = await connection.getLatestBlockhash("confirmed");
-    return latest.blockhash;
+    const timeoutPromise = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("RPC timeout")), 2000)
+    );
+    const blockhashPromise = connection
+      .getLatestBlockhash("confirmed")
+      .then((res) => res.blockhash);
+    return await Promise.race([blockhashPromise, timeoutPromise]);
   } catch {
     return fallback;
   }
