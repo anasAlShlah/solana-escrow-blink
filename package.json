@@ -1,0 +1,36 @@
+{
+  "name": "solana-escrow-blink",
+  "version": "1.0.0",
+  "description": "Instant Multi-Token Escrow Settlement via Solana Action & Blink (Dialect Spec v2.1)",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "keywords": [
+    "solana",
+    "blink",
+    "solana-actions",
+    "escrow",
+    "spl-token",
+    "usdc",
+    "dialect"
+  ],
+  "author": "Anas Al Shlah <anas.alshlah.dv@gmail.com>",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@solana/actions": "^1.6.6",
+    "@solana/actions-spec": "^2.4.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

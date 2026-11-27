@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "pathPattern": "/escrow/**",
+      "apiPath": "/api/actions/escrow"
+    },
+    {
+      "pathPattern": "/escrow",
+      "apiPath": "/api/actions/escrow"
+    },
+    {
+      "pathPattern": "/api/actions/escrow",
+      "apiPath": "/api/actions/escrow"
+    }
+  ]
+}
